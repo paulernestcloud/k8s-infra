@@ -88,6 +88,24 @@ The `root-app.yaml` uses ArgoCD's application of applications pattern, enabling:
 - **Hostname**: `argo.lan` for local development
 - **Service Routing**: Dynamic DNS-based routing to services
 
+### Publishing Sapiro with Cloudflare Tunnel
+
+The `cloudflared` Deployment runs a token-managed Cloudflare Tunnel in the
+`cloudflare` namespace. After Argo CD has created that namespace, store the
+tunnel token as a Kubernetes Secret (do not commit the token):
+
+```bash
+kubectl create secret generic tunnel-token \
+  --namespace cloudflare \
+  --from-file=token=/path/to/tunnel-token
+```
+
+In the Cloudflare Zero Trust dashboard, configure public hostnames
+`sapiro.ae` and `www.sapiro.ae` on that tunnel. Set both origin services to
+`http://sapiro.sapiro.svc.cluster.local:3000`. This sends traffic directly to
+the Sapiro ClusterIP service; no public Kubernetes service or ingress change is
+required.
+
 ## 🔧 Configuration Details
 
 ### ArgoCD Settings
