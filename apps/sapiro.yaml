@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sapiro
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: git@github.com:paulernestcloud/sapiro.ae.git
+    targetRevision: HEAD
+    path: k8s/prod
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sapiro
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
